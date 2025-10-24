@@ -43,8 +43,7 @@
     </organization>
 
     <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false" >
-        <connection>scm:git:https://github.com/weblegacy/struts1.git</connection>
-        <developerConnection>scm:git:git@github.com:weblegacy/struts1.git</developerConnection>
+        <connection>scm:git:ssh://git@github.com:matera-sals/struts1.git</connection>
         <url>https://github.com/weblegacy/struts1</url>
     </scm>
 
@@ -562,7 +561,9 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.12.1</version>
                     <configuration>
-                        <release>${javaVersion}</release>
+                        <source>${javaVersion}</source>
+                        <target>${javaVersion}</target>
+                        <encoding>${sourceEncoding}</encoding>
                         <showDeprecation>true</showDeprecation>
                         <showWarnings>true</showWarnings>
                         <compilerArgs>
@@ -795,7 +796,27 @@
                 </plugin>
             </plugins>
         </pluginManagement>
+
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-toolchains-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>toolchain</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <toolchains>
+                        <jdk>
+                            <version>${javaVersion}</version>
+                            <vendor>oracle</vendor>
+                        </jdk>
+                    </toolchains>
+                </configuration>
+            </plugin>
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <executions>
@@ -1326,18 +1347,16 @@
     </dependencyManagement>
 
     <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
         <repository>
-            <id>ossrh</id>
-            <url>https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+            <id>materarisk-release</id>
+            <name>matera-release</name>
+            <url>http://pegasus-risk-aws.matera.com:8082/artifactory/materarisk-releases</url>
         </repository>
-        <site>
-            <id>github</id>
-            <url>scm:git:git@github.com:weblegacy/struts1</url>
-        </site>
-        <downloadUrl>https://github.com/weblegacy/struts1/releases</downloadUrl>
+        <snapshotRepository>
+            <id>materarisk-snapshot</id>
+            <name>matera-snapshot</name>
+            <url>http://pegasus-risk-aws.matera.com:8082/artifactory/materarisk-snapshots</url>
+        </snapshotRepository>
     </distributionManagement>
+
 </project>
